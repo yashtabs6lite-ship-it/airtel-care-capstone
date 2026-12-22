@@ -1,0 +1,164 @@
+[
+  {
+    "strategy": "article",
+    "k": 1,
+    "threshold": 0.2,
+    "correct": 28,
+    "wrong": 1,
+    "over_refusal": 11,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 1,
+    "threshold": 0.3,
+    "correct": 27,
+    "wrong": 0,
+    "over_refusal": 13,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 1,
+    "threshold": 0.4,
+    "correct": 17,
+    "wrong": 0,
+    "over_refusal": 23,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 3,
+    "threshold": 0.2,
+    "correct": 29,
+    "wrong": 3,
+    "over_refusal": 8,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 3,
+    "threshold": 0.3,
+    "correct": 29,
+    "wrong": 0,
+    "over_refusal": 11,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 3,
+    "threshold": 0.4,
+    "correct": 19,
+    "wrong": 0,
+    "over_refusal": 21,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 5,
+    "threshold": 0.2,
+    "correct": 30,
+    "wrong": 4,
+    "over_refusal": 6,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 5,
+    "threshold": 0.3,
+    "correct": 29,
+    "wrong": 0,
+    "over_refusal": 11,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "article",
+    "k": 5,
+    "threshold": 0.4,
+    "correct": 19,
+    "wrong": 0,
+    "over_refusal": 21,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 1,
+    "threshold": 0.2,
+    "correct": 28,
+    "wrong": 1,
+    "over_refusal": 11,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 1,
+    "threshold": 0.3,
+    "correct": 26,
+    "wrong": 1,
+    "over_refusal": 13,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 1,
+    "threshold": 0.4,
+    "correct": 24,
+    "wrong": 0,
+    "over_refusal": 16,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 3,
+    "threshold": 0.2,
+    "correct": 25,
+    "wrong": 9,
+    "over_refusal": 6,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 3,
+    "threshold": 0.3,
+    "correct": 23,
+    "wrong": 8,
+    "over_refusal": 9,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 3,
+    "threshold": 0.4,
+    "correct": 24,
+    "wrong": 3,
+    "over_refusal": 13,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 5,
+    "threshold": 0.2,
+    "correct": 23,
+    "wrong": 12,
+    "over_refusal": 5,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 5,
+    "threshold": 0.3,
+    "correct": 21,
+    "wrong": 10,
+    "over_refusal": 9,
+    "hallucinations": 0
+  },
+  {
+    "strategy": "window",
+    "k": 5,
+    "threshold": 0.4,
+    "correct": 22,
+    "wrong": 5,
+    "over_refusal": 13,
+    "hallucinations": 0
+  }
+]

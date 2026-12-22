@@ -288,22 +288,6 @@ The model's churn probabilities are estimates and should not be treated as guara
 - `outputs/lr_coefficients.csv`
 - `outputs/churn_scores.csv`
 - `outputs/churn_scores_summary.json`
-## Trade-off Ledger
-
-This table records the measured alternatives and decisions made throughout the project. It will be updated as Parts B, C, D and E are completed.
-
-| Answer | Alternatives Compared | Measured Numbers and File | Choice | What It Costs |
-|---|---|---|---|---|
-| A-2 | Global mean, global median, plan median | MAE: ₹194.38, ₹187.15, ₹50.25 respectively. `outputs/imputation_experiment.csv` | Plan median | Requires reliable plan IDs and sufficient valid observations within each plan. |
-| B-1 | To be completed | Pending Part B | Pending | Pending |
-| C-2 | To be completed | Pending Part C | Pending | Pending |
-| C-4 | To be completed | Pending Part C | Pending | Pending |
-| D-2 | To be completed | Pending Part D | Pending | Pending |
-| D-3 | To be completed | Pending Part D | Pending | Pending |
-| D-4 | To be completed | Pending Part D | Pending | Pending |
-| E-1 | To be completed | Pending Part E | Pending | Pending |
-| E-2 | To be completed | Pending Part E | Pending | Pending |
-| E-4 | To be completed | Pending Part E | Pending | Pending |
 
 ## E3 – Guardrails and Rate Limiting
 

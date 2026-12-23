@@ -46,6 +46,7 @@ airtel-care-retention-capstone/
 ├── contract.py
 ├── generate_data.py
 ├── guards.py
+├── live_rag.py
 ├── mock_api.py
 ├── mock_llm.py
 ├── part_a_clean.py
@@ -81,8 +82,6 @@ py -3.12 -m pip check
 ```
 If PowerShell blocks environment activation, you can run the remaining commands with `py -3.12` without activating the environment, provided the dependencies are installed in that interpreter.
 
-3. **Invalid and inconsistent values:** The raw dataset contained 6 tenure values outside the valid range, 8 non-positive monthly charges, 7 unknown plan IDs, 90 billing-total mismatches and 18 unparseable signup dates. After cleaning, 70 billing mismatches were flagged among records with non-imputed tenure and monthly charges. Records with imputed billing inputs were excluded from this flag. These issues could create misleading patterns and unreliable churn predictions.
- 040e994 (Clarify billing mismatch audit and cleaning results)
 
 ### 2. Generate the synthetic source data
 
@@ -128,7 +127,7 @@ py -3.12 part_e_queue.py
 py -3.12 -m pytest -v
 ```
 
-The submitted test run completed with **8 passed**. The app test output and chart test output are also retained in `outputs/pytest_app.txt` and `outputs/pytest_charts.txt`.
+The latest full test run completed with **18 passed**: 5 Streamlit app tests, 3 chart tests, 9 live-retrieval customer-question cases and 1 off-topic fallback test. The app and chart test output files in `outputs/` are retained as separate earlier test evidence.
 
 ### 8. Launch the local Streamlit application
 
@@ -326,7 +325,9 @@ Extraction retry limits were compared:
 
 Article-level chunks and smaller overlapping windows were compared. The recorded hit@1 values were 0.70 for article chunks and 0.7333 for window chunks. The selected end-to-end configuration is article retrieval with k=3 and similarity threshold 0.30; this configuration had zero wrong answers in the recorded retrieval evaluation while retaining the selected answer/refusal balance.
 
-The six-rule system prompt was retained. In prompt ablation, the bare prompt produced 16 hallucinations and obeyed 4 injection attempts; the six-rule prompt produced 0 hallucinations and 0 injection attempts obeyed. The embedding and answer components are mock/hash-based stand-ins, not production language or semantic-search services. Evidence: `outputs/rag_choice.json`, `outputs/retrieval_eval.csv` and `outputs/prompt_ablation.csv`.
+The six-rule system prompt was retained. In prompt ablation, the bare prompt produced 16 hallucinations and obeyed 4 injection attempts; the six-rule prompt produced 0 hallucinations and 0 injection attempts obeyed. The original benchmark in `rag.py` and its selected configuration remain unchanged. The embedding and answer components in that benchmark are mock/hash-based stand-ins, not production language or semantic-search services. Evidence: `outputs/rag_choice.json`, `outputs/retrieval_eval.csv` and `outputs/prompt_ablation.csv`.
+
+The browser-facing application now uses the separate `live_rag.py` runtime retrieval path. It normalises selected synonyms, applies lightweight intent hints, scores overlap with knowledge-base article text, and selects a supporting sentence. This improves the tested customer-question paraphrases without changing the original Part E benchmark. It is still a lightweight lexical retrieval prototype—not a transformer embedding model, hosted LLM, or production semantic search system. Its regression tests are in `tests/test_live_rag.py`.
 
 ### E-3. Input guardrails and rate limiting
 
@@ -336,9 +337,9 @@ The rate limiter allows at most 10 calls in a rolling 60-second window. The test
 
 ### E-4. Streamlit application and tests
 
-The local Streamlit care-desk app loads the selected retrieval configuration, accepts a customer question, applies input guards, returns a knowledge-grounded answer or fallback/refusal, and maintains a session question history. Automated AppTest coverage checks startup, successful answers, fallback answers, blocked questions and three-question history. Chart tests cover the city bar chart, resolution histogram and correlation heatmap.
+The local Streamlit care-desk app accepts a customer question, applies input guards, uses `live_rag.py` to return a knowledge-base-grounded sentence or fallback, and maintains a session question history. Automated AppTest coverage checks startup, successful answers, fallback answers, blocked questions and three-question history. Chart tests cover the city bar chart, resolution histogram and correlation heatmap. Live retrieval regression tests cover plan upgrades, data rollover, roaming prices, SIM activation and replacement, duplicate-charge refunds, router replacement, fibre-outage credits, and off-topic fallback.
 
-The complete test run passed **8 tests**. The app is a local prototype and requires the generated data and retrieval outputs to exist before launch. Evidence: `tests/test_app.py`, `tests/test_charts.py`, `outputs/pytest_app.txt` and `outputs/pytest_charts.txt`.
+The latest complete test run passed **18 tests** (5 app, 3 chart, 9 in-scope customer-question cases and 1 off-topic fallback). The app is a local prototype and requires the generated data and retrieval outputs to exist before launch. Evidence: `tests/test_app.py`, `tests/test_charts.py`, `tests/test_live_rag.py`, `outputs/pytest_app.txt` and `outputs/pytest_charts.txt`.
 
 ## Trade-off ledger
 

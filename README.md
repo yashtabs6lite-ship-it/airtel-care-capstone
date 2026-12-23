@@ -39,7 +39,8 @@ airtel-care-retention-capstone/
 ├── outputs/                   # generated evidence and evaluation reports
 ├── tests/
 │   ├── test_app.py
-│   └── test_charts.py
+│   ├── test_charts.py
+│   └── test_live_rag.py
 ├── app.py
 ├── build_db.py
 ├── charts.py

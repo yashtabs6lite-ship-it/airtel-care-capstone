@@ -1,7 +1,8 @@
 import json
 import streamlit as st
 
-from rag import load_data, make_chunks, get_answer
+from rag import load_data, make_chunks
+from live_rag import get_answer_live
 from guards import guard
 from mock_llm import FALLBACK, REFUSAL
 
@@ -48,12 +49,7 @@ if st.button("Ask", key="ask"):
         st.warning(outcome)
 
     else:
-        answer = get_answer(
-            chunks,
-            question,
-            choice["k"],
-            choice["threshold"]
-        )
+        answer = get_answer_live(chunks, question)
 
         if answer in (FALLBACK, REFUSAL):
             outcome = answer

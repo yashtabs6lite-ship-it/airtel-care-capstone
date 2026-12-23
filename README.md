@@ -79,8 +79,10 @@ py -3.12 -m pip install --upgrade pip
 py -3.12 -m pip install -r requirements.txt
 py -3.12 -m pip check
 ```
-
 If PowerShell blocks environment activation, you can run the remaining commands with `py -3.12` without activating the environment, provided the dependencies are installed in that interpreter.
+
+3. **Invalid and inconsistent values:** The raw dataset contained 6 tenure values outside the valid range, 8 non-positive monthly charges, 7 unknown plan IDs, 90 billing-total mismatches and 18 unparseable signup dates. After cleaning, 70 billing mismatches were flagged among records with non-imputed tenure and monthly charges. Records with imputed billing inputs were excluded from this flag. These issues could create misleading patterns and unreliable churn predictions.
+ 040e994 (Clarify billing mismatch audit and cleaning results)
 
 ### 2. Generate the synthetic source data
 

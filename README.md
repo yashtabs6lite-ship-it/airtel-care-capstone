@@ -53,7 +53,6 @@ airtel-care-retention-capstone/
 ├── part_b_reconcile.py
 ├── part_c_stats.py
 ├── part_d_model.py
-├── part_e_analysis.py
 ├── part_e_extract.py
 ├── part_e_queue.py
 ├── pytest.ini
@@ -341,18 +340,18 @@ The complete test run passed **8 tests**. The app is a local prototype and requi
 
 ## Trade-off ledger
 
-| ID | Alternatives compared | Measured evidence | Decision | Cost / limitation |
+| ID | Alternatives compared | Measured numbers and evidence file | Choice | What it costs |
 |---|---|---|---|---|
-| A-2 | Global mean, global median, plan median | MAE ₹194.38, ₹187.15 and ₹50.25 | Plan median | Needs enough valid records per plan |
-| B-1 | Relational constraints and unconstrained records | Five invalid insert/update cases rejected; defaults verified | PK, FK, UNIQUE and NOT NULL constraints | More strictness can reject incomplete records |
-| B-2 | SQLite, Pandas and DuckDB | q07: 0.009384s, 0.008008s, 0.011152s; q08: 0.043196s, 0.639665s, 0.013371s | Use SQL with cross-engine reconciliation | Timings depend on query and local environment |
-| C-1 | SRS, stratified and convenience samples | City TVD 0.0632, 0.0024 and 0.8276 | Stratified for city representation | Mean error was not lowest in this run |
-| C-3 | IQR 1.0, 1.5, 3.0 and z-score 3.0 | 254, 160, 34 and 64 flags | IQR 1.5 for review | Outlier flags need human investigation |
-| D-2 | Logistic Regression and tree/ensemble alternatives | Logistic Regression CV AUC 0.8783, F1 0.5447 | Logistic Regression | May not capture all nonlinear patterns |
-| D-3 | No correction, class weights, SMOTE | Balanced recall 0.7576, F1 0.5000 | Class weights | Lower precision and accuracy |
-| D-4 | F1 threshold 0.25 and value threshold 0.30 | ₹26,700 versus ₹27,160 estimated net value | Threshold 0.30 | Depends on assumed cost, success and retained value |
-| E-1 | One, two and three extraction attempts | 230, 293 and 293 accepted | Two attempts | Seven records remain rejected |
-| E-2/E-3 | Retrieval chunking, prompt variants and input guards | Article hit@1 0.70; six-rule prompt: zero measured hallucinations/injections obeyed; 14 guard tests passed | Article retrieval, k=3, threshold 0.30, six-rule prompt and rate limiter | Hash embeddings and keyword guards are limited stand-ins |
+| A-2 | Global mean, global median and plan median imputation | MAE ₹194.38, ₹187.15 and ₹50.25; `outputs/imputation_experiment.csv` | Plan median | Requires enough valid observations within each plan; use a global fallback when a plan estimate is unreliable |
+| B-1 | Relational constraints versus accepting unconstrained records | Five invalid insert/update cases rejected and defaults verified; `outputs/constraint_tests.csv` | Primary keys, foreign keys, UNIQUE and NOT NULL constraints | Strict constraints can reject incomplete or inconsistent records that need correction |
+| C-2 | Empirical sampling-distribution spread versus theoretical standard error | Empirical SD 2.4345, theoretical SE 2.3624, ratio 1.0305; `outputs/clt.json` | Use the CLT result as evidence that sample means are approximately normal at this sample size | Approximation depends on sample size and the population; it does not make every sample statistic normally distributed |
+| C-4 | Compare city-level mean resolution times using confidence intervals and hypothesis tests | City 95% CIs: Bengaluru 22.35–24.74h, Delhi 24.49–27.20h, Hyderabad 28.19–32.06h, Mumbai 24.57–27.10h; `outputs/confidence_intervals.csv` and `outputs/hypothesis_tests.csv` | Report uncertainty by city and use the five specified tests for group comparisons | Intervals and p-values describe this synthetic sample; statistical significance is not proof of a causal or operationally important effect |
+| D-2 | Logistic Regression, KNN, Decision Tree, Random Forest and Gradient Boosting configurations | Logistic Regression CV AUC 0.8783 and F1 0.5447; `outputs/model_comparison.csv` | Logistic Regression | May miss nonlinear relationships that a more complex model could capture |
+| D-3 | No class correction, balanced class weights and SMOTE | Class weights: recall 0.7576, F1 0.5000, accuracy 0.7908; `outputs/imbalance_comparison.csv` | Class-weighted Logistic Regression | Lower precision and accuracy mean more non-churners may be contacted |
+| D-4 | F1-oriented threshold 0.25 versus value-oriented threshold 0.30 | Estimated net value ₹26,700 versus ₹27,160; `outputs/threshold_table.csv` and `outputs/chosen_threshold.json` | Threshold 0.30 | Depends on assumed contact cost, retention success and retained-customer value; some at-risk customers remain uncontacted |
+| E-1 | Maximum extraction attempts of 1, 2 and 3 | Accepted records 230, 293 and 293; `outputs/extraction_tradeoff.csv` | max_attempts = 2 | Seven records remain rejected, and a retry increases prompt and processing cost |
+| E-2 | Article-level versus window retrieval, plus bare versus six-rule prompt | Article hit@1 0.70, window hit@1 0.7333; six-rule prompt reduced hallucinations 16→0 and injection obeyed 4→0; `outputs/rag_choice.json` and `outputs/prompt_ablation.csv` | Article retrieval, k=3, threshold=0.30, with six-rule prompt | Hash-based embeddings are not semantic embeddings and may miss relevant paraphrases |
+| E-4 | Urgency-only queue versus risk-aware queue | Risk-aware churn rate 0.6087 among 23 distinct subscribers, 4.39× the 0.1386 baseline; urgency-only rate 0.12 and 17 Low-band tickets; `outputs/queue_evaluation.json` | Risk-aware ordering for a human-reviewed pilot | Low-risk urgent tickets can be pushed down; use urgency-only when immediate severity must dominate churn risk |
 
 ## Final decision memo
 
